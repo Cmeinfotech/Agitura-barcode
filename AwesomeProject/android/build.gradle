@@ -1,0 +1,27 @@
+buildscript {
+    ext {
+        // Align with react-native 0.81.x (see node_modules/react-native/gradle/libs.versions.toml)
+        buildToolsVersion = "36.0.0"
+        minSdkVersion = 24
+        compileSdkVersion = 36
+        targetSdkVersion = 36
+        ndkVersion = "27.1.12297006"
+        kotlinVersion = "2.1.20"
+    }
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.11.0")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+    }
+}
+
+// Resolve from `pluginManagement { includeBuild(...) }` in settings.gradle — do not add a Maven
+// coordinate for com.facebook.react:react-native-gradle-plugin (it is not published).
+plugins {
+    id("com.facebook.react.rootproject")
+}
